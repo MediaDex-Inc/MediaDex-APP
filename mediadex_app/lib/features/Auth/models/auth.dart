@@ -5,9 +5,9 @@ part 'auth.g.dart';
 @freezed
 abstract class Auth with _$Auth {
   factory Auth({
-    required String accessToken,
-    required String refreshToken,
-    required String tokenType,
+    @JsonKey(name: "access_token") required String accessToken,
+    @JsonKey(name: "refresh_token") required String refreshToken,
+    @JsonKey(name: "token_type") required String tokenType,
     }) = _Auth;
 
     factory Auth.fromJson(Map<String, dynamic> json) => _$AuthFromJson(json);

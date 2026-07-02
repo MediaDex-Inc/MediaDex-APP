@@ -7,13 +7,13 @@ part of 'auth.dart';
 // **************************************************************************
 
 _Auth _$AuthFromJson(Map<String, dynamic> json) => _Auth(
-  accessToken: json['accessToken'] as String,
-  refreshToken: json['refreshToken'] as String,
-  tokenType: json['tokenType'] as String,
+  accessToken: json['access_token'] as String,
+  refreshToken: json['refresh_token'] as String,
+  tokenType: json['token_type'] as String,
 );
 
 Map<String, dynamic> _$AuthToJson(_Auth instance) => <String, dynamic>{
-  'accessToken': instance.accessToken,
-  'refreshToken': instance.refreshToken,
-  'tokenType': instance.tokenType,
+  'access_token': instance.accessToken,
+  'refresh_token': instance.refreshToken,
+  'token_type': instance.tokenType,
 };

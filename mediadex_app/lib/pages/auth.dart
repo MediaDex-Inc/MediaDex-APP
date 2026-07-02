@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mediadex_app/features/Auth/auth_provider.dart';
+import 'package:mediadex_app/features/Auth/auth_service.dart';
 import 'package:mediadex_app/main.dart';
+import 'package:mediadex_app/pages/error_page.dart';
+import 'package:mediadex_app/pages/media_page.dart';
 
 
 class AuthView extends ConsumerWidget {
@@ -30,16 +33,19 @@ class AuthView extends ConsumerWidget {
             child: Form(
               key: _key,
               child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                spacing: 20,
                 children: [
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 8, vertical: 16),
                     child: 
                       Column(
+                        spacing: 50,
                         children: [
                           TextFormField(
                             controller: email,
                             decoration: const InputDecoration(
-                              border: UnderlineInputBorder(),
+                              border: OutlineInputBorder(),
                               labelText: 'Enter your email',
                             ),
                             validator: (value) {
@@ -65,7 +71,7 @@ class AuthView extends ConsumerWidget {
                           TextFormField(
                             controller: password,
                             decoration: const InputDecoration(
-                              border: UnderlineInputBorder(),
+                              border: OutlineInputBorder(),
                               labelText: 'Enter your password',
                             ),
                             validator: (value) {
@@ -79,13 +85,24 @@ class AuthView extends ConsumerWidget {
                       ),
                   ),
                   TextButton(
-                    onPressed: () {
+                    onPressed: () async {
                       if(_key.currentState!.validate()) {
-                        final auth =  authManager.connection(email.text, password.text, username.text);
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(builder: (context) => MyHomePage(title: 'home from conenction')),
-                          );
+                          final auth = await authManager.connection(email.text, password.text, username.text);
+                          if (auth != null) {
+                              if (context.mounted) {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(builder: (context) => MediaPage(token: auth.accessToken)),
+                              );
+                            }
+                          } else {
+                            if (context.mounted) {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(builder: (context) => ErrorPage(message: 'Cant connect you !')),
+                              );
+                            }
+                          }
                       }
                     },
                     child: Text("Connection"),
@@ -98,3 +115,17 @@ class AuthView extends ConsumerWidget {
       );
   }
 }
+
+
+                          // try {
+                          //   final auth = await login(email.text, password.text, username.text);
+                          //   Navigator.push(
+                          //     context,
+                          //     MaterialPageRoute(builder: (context) => MyHomePage(title: 'home from conenction')),
+                          //   );
+                          // } catch (e) {
+                          //   Navigator.push(
+                          //     context,
+                          //     MaterialPageRoute(builder: (context) => MyHomePage(title: 'home from conenction')),
+                          //   );
+                          // }

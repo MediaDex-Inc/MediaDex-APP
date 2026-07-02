@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Auth {
 
- String get accessToken; String get refreshToken; String get tokenType;
+@JsonKey(name: "access_token") String get accessToken;@JsonKey(name: "refresh_token") String get refreshToken;@JsonKey(name: "token_type") String get tokenType;
 /// Create a copy of Auth
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -48,7 +48,7 @@ abstract mixin class $AuthCopyWith<$Res>  {
   factory $AuthCopyWith(Auth value, $Res Function(Auth) _then) = _$AuthCopyWithImpl;
 @useResult
 $Res call({
- String accessToken, String refreshToken, String tokenType
+@JsonKey(name: "access_token") String accessToken,@JsonKey(name: "refresh_token") String refreshToken,@JsonKey(name: "token_type") String tokenType
 });
 
 
@@ -155,7 +155,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String accessToken,  String refreshToken,  String tokenType)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: "access_token")  String accessToken, @JsonKey(name: "refresh_token")  String refreshToken, @JsonKey(name: "token_type")  String tokenType)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Auth() when $default != null:
 return $default(_that.accessToken,_that.refreshToken,_that.tokenType);case _:
@@ -176,7 +176,7 @@ return $default(_that.accessToken,_that.refreshToken,_that.tokenType);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String accessToken,  String refreshToken,  String tokenType)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: "access_token")  String accessToken, @JsonKey(name: "refresh_token")  String refreshToken, @JsonKey(name: "token_type")  String tokenType)  $default,) {final _that = this;
 switch (_that) {
 case _Auth():
 return $default(_that.accessToken,_that.refreshToken,_that.tokenType);case _:
@@ -196,7 +196,7 @@ return $default(_that.accessToken,_that.refreshToken,_that.tokenType);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String accessToken,  String refreshToken,  String tokenType)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: "access_token")  String accessToken, @JsonKey(name: "refresh_token")  String refreshToken, @JsonKey(name: "token_type")  String tokenType)?  $default,) {final _that = this;
 switch (_that) {
 case _Auth() when $default != null:
 return $default(_that.accessToken,_that.refreshToken,_that.tokenType);case _:
@@ -211,12 +211,12 @@ return $default(_that.accessToken,_that.refreshToken,_that.tokenType);case _:
 @JsonSerializable()
 
 class _Auth implements Auth {
-   _Auth({required this.accessToken, required this.refreshToken, required this.tokenType});
+   _Auth({@JsonKey(name: "access_token") required this.accessToken, @JsonKey(name: "refresh_token") required this.refreshToken, @JsonKey(name: "token_type") required this.tokenType});
   factory _Auth.fromJson(Map<String, dynamic> json) => _$AuthFromJson(json);
 
-@override final  String accessToken;
-@override final  String refreshToken;
-@override final  String tokenType;
+@override@JsonKey(name: "access_token") final  String accessToken;
+@override@JsonKey(name: "refresh_token") final  String refreshToken;
+@override@JsonKey(name: "token_type") final  String tokenType;
 
 /// Create a copy of Auth
 /// with the given fields replaced by the non-null parameter values.
@@ -251,7 +251,7 @@ abstract mixin class _$AuthCopyWith<$Res> implements $AuthCopyWith<$Res> {
   factory _$AuthCopyWith(_Auth value, $Res Function(_Auth) _then) = __$AuthCopyWithImpl;
 @override @useResult
 $Res call({
- String accessToken, String refreshToken, String tokenType
+@JsonKey(name: "access_token") String accessToken,@JsonKey(name: "refresh_token") String refreshToken,@JsonKey(name: "token_type") String tokenType
 });
 
 

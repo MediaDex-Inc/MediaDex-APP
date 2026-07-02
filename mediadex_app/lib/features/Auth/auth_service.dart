@@ -59,7 +59,6 @@ Future<Auth> login(String email, String password, String username) async {
     var body =  json.encode(data);
 
   try {
-    print("url: http://mediadex-api.ddns.net:38080/api/v1/auth/login");
     final response = await http
         .post(
           Uri.parse(
